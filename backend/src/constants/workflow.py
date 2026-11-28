@@ -12,3 +12,13 @@ class Status(StrEnum):
     RUNNING = 'running'
     COMPLETE = 'complete'
     FAILED = 'failed'
+
+
+class TicketStatus(StrEnum):
+    SIGNED = 'signed'
+    HELD = 'held'
+
+
+class TicketSource(StrEnum):
+    SIGN = 'sign'
+    RESTORE = 'restore'

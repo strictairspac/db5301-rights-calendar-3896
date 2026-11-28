@@ -88,17 +88,3 @@ def finish(run_id, token, result=None, error=None):
         if result is not None:
             conn.execute(evidence.insert().values(run_id=run_id, report=result, digest=digest))
         log(conn, 'worker', status.value, run_id)
-
-
-def review(identity, note, actor):
-    note = note.strip()
-    if not note:
-        raise HTTPException(422, '复核意见不能为空')
-    with engine.begin() as conn:
-        found(conn, evidence, identity)
-        count = conn.execute(evidence.update().where(evidence.c.id == identity, evidence.c.reviewed_at.is_(None))
-                            .values(review_note=note, reviewer=actor, reviewed_at=utc_time())).rowcount
-        if count != 1:
-            raise HTTPException(409, '该证据已经复核')
-        log(conn, actor, 'review', identity)
-        return found(conn, evidence, identity)
